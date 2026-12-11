@@ -1,0 +1,1041 @@
+/* ========================================
+   CENTAURO VR — Future Running Showroom
+   Custom Styles with Centauro Identity
+   ======================================== */
+
+:root {
+  --centauro-red: #e30613;
+  --centauro-red-dark: #b3050f;
+  --centauro-red-light: #ff1a1a;
+  --centauro-black: #080808;
+  --centauro-black-light: #101010;
+  --centauro-white: #ffffff;
+  --centauro-gray: #242424;
+  --centauro-gray-light: #333333;
+  --centauro-gray-border: #444444;
+  --hologram-blue: #00d4ff;
+  --hologram-green: #00ff88;
+  --hologram-orange: #ff8800;
+}
+
+/* ========================================
+   Base & Reset
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--centauro-black);
+  color: var(--centauro-white);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vr-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#webxr-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+/* ========================================
+   Loading Screen
+   ======================================== */
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--centauro-black) 0%, var(--centauro-gray) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-content {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-loader {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* ========================================
+   Navbar Customization
+   ======================================== */
+
+.navbar-dark {
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.95) 0%, rgba(36, 36, 36, 0.9) 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--centauro-gray-border);
+  box-shadow: 0 4px 20px rgba(227, 6, 19, 0.15);
+}
+
+.navbar-brand .logo-icon {
+  color: var(--centauro-red);
+  animation: logoSpin 10s linear infinite;
+}
+
+@keyframes logoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.navbar-nav .btn {
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(227, 6, 19, 0.4);
+}
+
+#btn-enter-vr:not(:disabled) {
+  background: linear-gradient(135deg, var(--centauro-red) 0%, var(--centauro-red-dark) 100%);
+  border-color: var(--centauro-red);
+}
+
+#btn-enter-vr:not(:disabled):hover {
+  box-shadow: 0 6px 20px rgba(227, 6, 19, 0.6);
+}
+
+/* ========================================
+   Offcanvas / Sidebar
+   ======================================== */
+
+.offcanvas {
+  background: var(--centauro-black);
+  border-right: 1px solid var(--centauro-gray-border);
+  box-shadow: 0 0 30px rgba(227, 6, 19, 0.1);
+}
+
+.offcanvas-header {
+  background: var(--centauro-gray);
+  border-bottom: 1px solid var(--centauro-gray-border);
+}
+
+.offcanvas-title {
+  color: var(--centauro-white);
+}
+
+.btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.list-group-flush .list-group-item {
+  background: transparent;
+  border-color: var(--centauro-gray-border);
+  color: var(--centauro-white);
+  padding: 1rem 1.5rem;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.list-group-flush .list-group-item:hover {
+  background: rgba(227, 6, 19, 0.1);
+  border-left-color: var(--centauro-red);
+  color: var(--centauro-red);
+  transform: translateX(5px);
+}
+
+.list-group-flush .list-group-item.active {
+  background: rgba(227, 6, 19, 0.2);
+  border-left-color: var(--centauro-red);
+  color: var(--centauro-red);
+}
+
+.list-group-item .area-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(227, 6, 19, 0.15);
+  color: var(--centauro-red);
+  margin-right: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover .area-icon,
+.list-group-item.active .area-icon {
+  background: var(--centauro-red);
+  color: var(--centauro-white);
+  box-shadow: 0 0 15px rgba(227, 6, 19, 0.5);
+}
+/* ========================================
+   Modals
+   ======================================== */
+
+.modal-content {
+  background: var(--centauro-black);
+  border: 1px solid var(--centauro-gray-border);
+  box-shadow: 0 0 40px rgba(227, 6, 19, 0.2);
+}
+
+.modal-header {
+  background: var(--centauro-gray);
+  border-bottom: 1px solid var(--centauro-gray-border);
+}
+
+.modal-title {
+  color: var(--centauro-white);
+}
+
+.modal-body {
+  color: var(--centauro-white);
+}
+
+/* ========================================
+   Product Modal Content
+   ======================================== */
+
+.product-detail {
+  padding: 1.5rem;
+}
+
+.product-detail-header {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.product-detail-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(227, 6, 19, 0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.product-detail-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.product-detail-info h3 {
+  color: var(--centauro-red);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.product-detail-info .brand {
+  color: var(--hologram-blue);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.product-detail-info .category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(227, 6, 19, 0.2);
+  border: 1px solid var(--centauro-red);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.product-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tech-badge {
+  padding: 0.35rem 0.75rem;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid var(--hologram-blue);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--hologram-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.tech-badge:hover {
+  background: var(--hologram-blue);
+  color: var(--centauro-black);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.product-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--centauro-gray-border);
+}
+
+.product-use {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--hologram-green);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.product-use i {
+  color: var(--hologram-green);
+}
+/* ========================================
+   Comparison Modal
+   ======================================== */
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th {
+  background: var(--centauro-gray);
+  color: var(--centauro-red);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  padding: 1rem;
+  border-bottom: 2px solid var(--centauro-red);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.comparison-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--centauro-gray-border);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.comparison-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--centauro-white);
+  position: sticky;
+  left: 0;
+  background: var(--centauro-black);
+  z-index: 1;
+}
+
+.comparison-table tr:hover td {
+  background: rgba(227, 6, 19, 0.05);
+}
+
+.comparison-table .product-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comparison-table .product-cell img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(227, 6, 19, 0.2));
+}
+
+.comparison-table .product-cell .brand {
+  font-size: 0.7rem;
+  color: var(--hologram-blue);
+  text-transform: uppercase;
+}
+
+.comparison-table .product-cell .name {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.comparison-table .tech-cell {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.comparison-table .use-cell {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========================================
+   Tech Offcanvas
+   ======================================== */
+
+.tech-category {
+  margin-bottom: 1.5rem;
+}
+
+.tech-category-title {
+  color: var(--centauro-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--centauro-gray-border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tech-category-title i {
+  color: var(--hologram-blue);
+}
+
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tech-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--centauro-gray-border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.tech-item:hover {
+  border-color: var(--hologram-blue);
+  background: rgba(0, 212, 255, 0.05);
+  transform: translateX(5px);
+}
+
+.tech-item-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--hologram-blue) 0%, #0099cc 100%);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--centauro-black);
+  flex-shrink: 0;
+}
+
+.tech-item-content {
+  flex: 1;
+}
+
+.tech-item-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.tech-item-desc {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+/* ========================================
+   HUD Controls
+   ======================================== */
+
+.hud-controls {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 1.5rem;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.hud-item {
+  background: rgba(8, 8, 8, 0.85);
+  border: 1px solid var(--centauro-gray-border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.5s ease-out backwards;
+}
+
+.hud-item:nth-child(1) { animation-delay: 0.1s; }
+.hud-item:nth-child(2) { animation-delay: 0.2s; }
+.hud-item:nth-child(3) { animation-delay: 0.3s; }
+.hud-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--centauro-red);
+  margin-bottom: 0.5rem;
+}
+
+.hud-keys {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hud-keys kbd {
+  background: var(--centauro-gray);
+  border: 1px solid var(--centauro-gray-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--centauro-white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hud-keys i {
+  font-size: 1rem;
+  color: var(--hologram-blue);
+}
+
+/* ========================================
+   Area Indicator
+   ======================================== */
+
+.area-indicator {
+  position: fixed;
+  top: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.area-indicator .badge {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 20px rgba(227, 6, 19, 0.3);
+  border: 1px solid rgba(227, 6, 19, 0.5);
+}
+
+/* ========================================
+   FPS Counter
+   ======================================== */
+
+.fps-counter {
+  position: fixed;
+  top: 5.5rem;
+  right: 2rem;
+  z-index: 100;
+  background: rgba(8, 8, 8, 0.85);
+  border: 1px solid var(--centauro-gray-border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-family: 'Monospace', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hologram-green);
+  backdrop-filter: blur(10px);
+}
+
+.fps-counter.low {
+  color: var(--centauro-red);
+}
+
+.fps-counter.medium {
+  color: var(--hologram-orange);
+}
+
+/* ========================================
+   Mobile UI
+   ======================================== */
+
+#mobile-navbar {
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.95) 0%, rgba(36, 36, 36, 0.9) 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--centauro-gray-border);
+}
+
+.mobile-hud {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+}
+
+#mobile-joystick {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--centauro-red) 0%, var(--centauro-red-dark) 100%) !important;
+  border: none;
+  box-shadow: 0 4px 20px rgba(227, 6, 19, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+#mobile-joystick:active {
+  transform: scale(0.95);
+}
+/* ========================================
+   VR UI Elements (Three.js overlay)
+   ======================================== */
+
+.vr-panel {
+  position: absolute;
+  background: rgba(8, 8, 8, 0.95);
+  border: 1px solid var(--centauro-gray-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 0 30px rgba(227, 6, 19, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-width: 280px;
+  max-width: 400px;
+  transform-style: preserve-3d;
+}
+
+.vr-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--centauro-red), var(--hologram-blue), var(--centauro-red));
+  border-radius: 12px 12px 0 0;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.vr-panel-title {
+  color: var(--centauro-red);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vr-panel-title i {
+  color: var(--hologram-blue);
+}
+
+.vr-button {
+  background: linear-gradient(135deg, var(--centauro-red) 0%, var(--centauro-red-dark) 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  color: var(--centauro-white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(227, 6, 19, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vr-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(227, 6, 19, 0.6);
+}
+
+.vr-button:active {
+  transform: translateY(0);
+}
+
+.vr-button.secondary {
+  background: transparent;
+  border: 1px solid var(--hologram-blue);
+  color: var(--hologram-blue);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+}
+
+.vr-button.secondary:hover {
+  background: var(--hologram-blue);
+  color: var(--centauro-black);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+}
+
+.vr-button.ghost {
+  background: transparent;
+  border: 1px solid var(--centauro-gray-border);
+  color: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+
+.vr-button.ghost:hover {
+  border-color: var(--centauro-red);
+  color: var(--centauro-red);
+  background: rgba(227, 6, 19, 0.1);
+}
+
+/* ========================================
+   Holographic Effects
+   ======================================== */
+
+.hologram {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 212, 255, 0.1),
+    transparent
+  );
+  animation: scanline 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip: rect(0, 900px, 0, 0);
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--hologram-blue);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 var(--centauro-red);
+  animation: glitch-anim2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(44px, 9999px, 56px, 0); }
+  20% { clip: rect(12px, 9999px, 78px, 0); }
+  40% { clip: rect(89px, 9999px, 34px, 0); }
+  60% { clip: rect(23px, 9999px, 67px, 0); }
+  80% { clip: rect(71px, 9999px, 12px, 0); }
+  100% { clip: rect(34px, 9999px, 89px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(67px, 9999px, 12px, 0); }
+  20% { clip: rect(34px, 9999px, 78px, 0); }
+  40% { clip: rect(12px, 9999px, 56px, 0); }
+  60% { clip: rect(89px, 9999px, 23px, 0); }
+  80% { clip: rect(44px, 9999px, 67px, 0); }
+  100% { clip: rect(23px, 9999px, 34px, 0); }
+}
+
+/* ========================================
+   Particles & Visual Effects
+   ======================================== */
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-50px) translateX(20px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-100px) translateX(-10px);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-50px) translateX(-30px);
+    opacity: 0.5;
+  }
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--centauro-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--centauro-red), var(--centauro-red-dark));
+  border-radius: 4px;
+  border: 1px solid var(--centauro-gray);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--centauro-red-light), var(--centauro-red));
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--centauro-black);
+}
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+  .hud-controls {
+    display: none;
+  }
+  
+  .area-indicator {
+    top: 4.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .fps-counter {
+    top: 4.5rem;
+    right: 1rem;
+    font-size: 0.7rem;
+    padding: 0.35rem 0.75rem;
+  }
+  
+  .product-detail-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .product-detail-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .vr-panel {
+    min-width: 260px;
+    max-width: 90vw;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .comparison-table .product-cell img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ========================================
+   VR Session Styles
+   ======================================== */
+
+body.xr-session-active #desktop-ui,
+body.xr-session-active #mobile-ui {
+  display: none !important;
+}
+
+body.xr-session-active .loading-screen {
+  display: none !important;
+}
+
+/* ========================================
+   Focus Visible for Accessibility
+   ======================================== */
+
+*:focus-visible {
+  outline: 2px solid var(--centauro-red);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.4);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-centauro-red { color: var(--centauro-red) !important; }
+.text-hologram-blue { color: var(--hologram-blue) !important; }
+.text-hologram-green { color: var(--hologram-green) !important; }
+.text-hologram-orange { color: var(--hologram-orange) !important; }
+
+.bg-centauro-black { background-color: var(--centauro-black) !important; }
+.bg-centauro-gray { background-color: var(--centauro-gray) !important; }
+.bg-centauro-red { background-color: var(--centauro-red) !important; }
+
+.border-centauro-red { border-color: var(--centauro-red) !important; }
+.border-hologram-blue { border-color: var(--hologram-blue) !important; }
+
+.shadow-centauro { box-shadow: 0 0 30px rgba(227, 6, 19, 0.3) !important; }
+.shadow-hologram { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3) !important; }
+
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  .loading-screen,
+  .hud-controls,
+  .area-indicator,
+  .fps-counter,
+  .navbar,
+  .offcanvas,
+  .mobile-hud {
+    display: none !important;
+  }
+  
+  #vr-container {
+    position: static;
+    height: 100vh;
+  }
+}
